@@ -3,148 +3,350 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
 <title>NEXUS WALLET</title>
 <style>
+:root{
+  --bg:#080d19;--panel:#111a2b;--panel2:#172238;
+  --green:#b6ff45;--text:#f3f7ff;--muted:#91a0b8;
+  --border:rgba(255,255,255,.09);--red:#ff647c;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#06111e;color:#effffb;font-family:Arial,sans-serif}
-header{height:70px;background:#0b1c2d;border-bottom:1px solid #194052;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-.logo{font-size:21px;font-weight:bold;letter-spacing:2px;color:#00e6a0}
-.user{background:#173b47;padding:10px 13px;border-radius:50%}
-main{max-width:1100px;margin:auto;padding:25px 18px}
-h1{font-size:27px;margin:8px 0}
-.muted{color:#91a8ba}
-.tag{font-size:11px;letter-spacing:1.5px;color:#00e6a0}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}
-nav button{padding:13px 3px;border-radius:12px;background:#102438;border:1px solid #1b4050;color:#cce1e9}
-nav button.active{background:#064b40;color:#00e6a0;border-color:#00e6a0}
-.page{display:none}.page.active{display:block}
-.card{background:linear-gradient(145deg,#10283c,#0b1b2b);border:1px solid #1b4050;border-radius:17px;padding:19px;margin:13px 0}
-.balance{background:linear-gradient(120deg,#064b43,#102c46);border-color:#00a982;box-shadow:0 0 30px #00e6a01c}
-.money{font-size:38px;font-weight:bold;color:#00e6a0;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat strong{display:block;font-size:24px;margin-top:10px}
-.green{color:#00e6a0}.purple{color:#b69cff}.blue{color:#63dafa}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.chart{height:155px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:15px 5px 0}
-.bar{width:11%;border-radius:7px 7px 2px 2px;background:linear-gradient(#00e6a0,#087a76);position:relative;min-height:8px}
-.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:#91a8ba}
-.item{display:flex;align-items:center;gap:12px;background:#0c2031;border:1px solid #1b3a4c;padding:15px;border-radius:13px;margin:11px 0}
-.item .info{flex:1;min-width:0}.info small{display:block;color:#91a8ba;margin-top:5px}
-.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#00e6a018;font-size:20px}
-.status{font-size:10px;color:#00e6a0;border:1px solid #00e6a055;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.notice{background:#382e19;color:#f1d99b;padding:13px;border-radius:12px;font-size:13px;margin:14px 0}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:470px}
-td,th{text-align:left;padding:13px;border-bottom:1px solid #1b3a4c}
-th{font-size:12px;color:#91a8ba}
-footer{text-align:center;color:#668094;padding:28px;font-size:12px}
-@media(max-width:600px){
-.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}
-.grid2{grid-template-columns:1fr}
-.money{font-size:33px}
-main{padding:20px 13px}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;
+background:radial-gradient(ellipse at top,#1b3150 0%,#080d19 65%)}
+.auth-card{width:100%;max-width:420px;padding:30px;border:1px solid var(--border);
+border-radius:22px;background:rgba(17,26,43,.92);box-shadow:0 20px 70px #0008}
+.auth-card .logo{text-align:center;margin-bottom:8px}
+.auth-card h2{text-align:center;margin:25px 0 5px}
+.field{margin:16px 0}
+.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.field input,.toolbar input,.toolbar select{
+width:100%;padding:13px 14px;background:#0b1322;border:1px solid var(--border);
+border-radius:11px;color:white;outline:none}
+.field input:focus,.toolbar input:focus{border-color:var(--green)}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;
+background:var(--green);color:#10170a}
+.btn:hover{filter:brightness(1.08)}
+.btn-block{width:100%;margin-top:10px}
+.btn-secondary{background:#25334a;color:white;border:1px solid var(--border)}
+.auth-switch{text-align:center;margin-top:20px;color:var(--muted);font-size:13px}
+.auth-switch button{background:none;border:0;color:var(--green);font-weight:800}
+.demo-note{margin-top:20px;padding:12px;border-radius:10px;background:#0b1322;
+color:var(--muted);font-size:12px;line-height:1.6}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;background:#0d1525;border-right:1px solid var(--border);
+padding:25px 17px;display:flex;flex-direction:column}
+.sidebar .logo{padding:0 10px 30px}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:2px;padding:10px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:13px;
+margin:4px 0;border:0;border-radius:11px;background:transparent;color:var(--muted);
+text-align:left;font-weight:700}
+.nav-btn:hover,.nav-btn.active{background:#1b2a3d;color:var(--green)}
+.sidebar-bottom{margin-top:auto}
+.main{flex:1;min-width:0;padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;
+margin-bottom:28px}
+.topbar h1{font-size:25px;margin:0}
+.user-chip{background:var(--panel);padding:9px 13px;border:1px solid var(--border);
+border-radius:30px;font-size:13px}
+.section{display:none}
+.section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#152239,#101827);border:1px solid var(--border);
+border-radius:17px;padding:20px;min-width:0}
+.stat-label{color:var(--muted);font-size:13px}
+.stat-value{font-size:25px;font-weight:900;margin:12px 0 5px}
+.stat-icon{font-size:21px}
+.balance-card{background:linear-gradient(110deg,#1d3b35,#142b31);
+border-color:#b6ff4533;margin-bottom:18px}
+.balance-card .stat-value{font-size:36px;color:var(--green)}
+.balance-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin:25px 0 15px}
+.section-heading h2{font-size:18px;margin:0}
+.chart{height:190px;display:flex;align-items:end;gap:12px;padding:20px 8px 0}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;
+align-items:center;gap:8px}
+.bar{width:min(36px,75%);border-radius:7px 7px 2px 2px;
+background:linear-gradient(0deg,#4d9b38,var(--green));min-height:5px}
+.bar-wrap span{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);
+font-size:13px}
+th{color:var(--muted);font-weight:600;background:#111b2c}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;
+font-size:11px;font-weight:800;background:#25334a;color:#c5d2e8}
+.status.success{background:#173728;color:#a8ffbd}
+.status.pending{background:#3b3219;color:#ffe08a}
+.status.failed{background:#3a2029;color:#ff9bac}
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.task-card{display:flex;flex-direction:column;gap:12px}
+.task-top{display:flex;align-items:center;gap:12px}
+.task-icon{width:45px;height:45px;display:grid;place-items:center;
+border-radius:13px;background:#24364a;font-size:22px}
+.task-card h3{margin:0;font-size:16px}
+.task-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.task-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input{max-width:280px}
+.toolbar select{width:auto}
+.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.notice{padding:14px 16px;border:1px solid #7e682c66;background:#2a2517;
+color:#ffe29a;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:18px}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.mobile-menu{display:none}
+.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-grid{grid-template-columns:1fr}
+ .sidebar{width:210px}
+}
+@media(max-width:650px){
+ .app{display:block}
+ .sidebar{width:100%;padding:12px;display:block;border-right:0;border-bottom:1px solid var(--border)}
+ .sidebar .logo{padding:5px 8px 12px}
+ .nav-label,.sidebar-bottom{display:none}
+ .nav-list{display:flex;overflow-x:auto;gap:5px}
+ .nav-btn{white-space:nowrap;width:auto;padding:10px 12px;font-size:12px}
+ .main{padding:20px 14px}
+ .topbar h1{font-size:21px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:15px}
+ .stat-value{font-size:21px}
+ .balance-card .stat-value{font-size:30px}
+ .task-list{grid-template-columns:1fr}
+ .user-chip{font-size:11px}
+ .section-heading{align-items:flex-start}
 }
 </style>
 </head>
 <body>
-<header>
-<div class="logo">✦ NEXUS WALLET</div>
-<div class="user">U</div>
-</header>
-<main>
-<div class="tag">YOUR DIGITAL WALLET</div>
-<nav>
-<button class="active" onclick="show('dashboard',this)">⌂ Trang chủ</button>
-<button onclick="show('tasks',this)">✧ Nhiệm vụ</button>
-<button onclick="show('history',this)">◷ Lịch sử</button>
-<button onclick="show('admin',this)">⚙ Admin</button>
-</nav>
 
-<section id="dashboard" class="page active">
-<h1>Dashboard</h1>
-<p class="muted">Chào mừng đến với không gian NEXUS.</p>
-<div class="card balance">
-<div class="tag">TOTAL WALLET BALANCE · DEMO</div>
-<div class="money">$0.00</div>
-<span class="muted">Số dư minh họa · Chưa phải tiền thật</span>
+<!-- LOGIN -->
+<div id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="logo">NEXUS <span>WALLET</span></div>
+  <p class="muted small" style="text-align:center">YOUR DIGITAL REWARD SPACE</p>
+  <div id="loginForm">
+   <h2>Đăng nhập</h2>
+   <p class="muted small" style="text-align:center">Chào mừng bạn quay trở lại</p>
+   <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>Mật khẩu</label><input id="loginPassword" type="password" placeholder="Mật khẩu demo"></div>
+   <button class="btn btn-block" onclick="demoLogin()">ĐĂNG NHẬP</button>
+   <div class="auth-switch">Chưa có tài khoản? <button onclick="showRegister()">Đăng ký</button></div>
+  </div>
+  <div id="registerForm" class="hidden">
+   <h2>Tạo tài khoản</h2>
+   <p class="muted small" style="text-align:center">Tạo hồ sơ xem thử NEXUS WALLET</p>
+   <div class="field"><label>Họ và tên</label><input id="regName" placeholder="Tên hiển thị"></div>
+   <div class="field"><label>Email</label><input id="regEmail" type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>Mật khẩu</label><input id="regPassword" type="password" placeholder="Mật khẩu demo"></div>
+   <button class="btn btn-block" onclick="demoRegister()">TẠO TÀI KHOẢN</button>
+   <div class="auth-switch">Đã có tài khoản? <button onclick="showLogin()">Đăng nhập</button></div>
+  </div>
+  <div class="demo-note">⚠️ Đây là bản giao diện demo. Không nhập mật khẩu thật hoặc thông tin nhạy cảm. Chức năng đăng nhập hiện chưa có xác thực máy chủ.</div>
+  <button class="btn btn-secondary btn-block" onclick="enterPreview()">Xem trước không cần đăng nhập</button>
+ </div>
 </div>
-<div class="stats">
-<div class="card stat"><span class="muted">Tổng phần thưởng</span><strong class="green">$0.00</strong></div>
-<div class="card stat"><span class="muted">Nhiệm vụ</span><strong class="purple">0</strong></div>
-<div class="card stat"><span class="muted">Giao dịch</span><strong class="blue">0</strong></div>
-</div>
-<div class="grid2">
-<div class="card">
-<h3>Hoạt động</h3>
-<div class="chart">
-<div class="bar" style="height:25%"><span>T2</span></div>
-<div class="bar" style="height:45%"><span>T3</span></div>
-<div class="bar" style="height:32%"><span>T4</span></div>
-<div class="bar" style="height:65%"><span>T5</span></div>
-<div class="bar" style="height:42%"><span>T6</span></div>
-<div class="bar" style="height:80%"><span>T7</span></div>
-<div class="bar" style="height:55%"><span>CN</span></div>
-</div>
-<p class="muted" style="font-size:11px">Biểu đồ mẫu, chưa lấy dữ liệu thật.</p>
-</div>
-<div class="card">
-<h3>Trạng thái ví</h3>
-<p class="green">● Giao diện đang hoạt động</p>
-<p class="muted">Tài khoản: Demo</p>
-<p class="muted">Appwrite: Chưa kết nối</p>
-</div>
-</div>
-</section>
 
-<section id="tasks" class="page">
-<h1>Nhiệm vụ</h1>
-<p class="muted">Khám phá các hoạt động trên NEXUS.</p>
-<div class="notice">Các nhiệm vụ và phần thưởng dưới đây chỉ là bản xem trước. Chưa có ghi nhận hoàn thành hoặc trả thưởng thật.</div>
-<div class="item"><div class="icon">🛡</div><div class="info"><b>Gateway Verification</b><small>Xác minh hoàn thành qua máy chủ</small></div><span class="status">ĐANG PHÁT TRIỂN</span></div>
-<div class="item"><div class="icon">✦</div><div class="info"><b>NEXUS Community</b><small>Nhiệm vụ cộng đồng</small></div><span class="status">SẮP RA MẮT</span></div>
-<div class="item"><div class="icon">◎</div><div class="info"><b>Special Event</b><small>Sự kiện đặc biệt</small></div><span class="status">SẮP RA MẮT</span></div>
-</section>
+<!-- APPLICATION -->
+<div id="appScreen" class="app hidden">
+ <aside class="sidebar">
+  <div class="logo">NEXUS <span>WALLET</span></div>
+  <div class="nav-label">MENU CHÍNH</div>
+  <div class="nav-list">
+   <button class="nav-btn active" data-page="dashboard" onclick="navigate('dashboard')">◈ Dashboard</button>
+   <button class="nav-btn" data-page="tasks" onclick="navigate('tasks')">✧ Nhiệm vụ</button>
+   <button class="nav-btn" data-page="history" onclick="navigate('history')">▤ Lịch sử</button>
+   <button class="nav-btn" data-page="admin" onclick="navigate('admin')">⚙ Admin</button>
+  </div>
+  <div class="sidebar-bottom">
+   <div class="nav-label">TÀI KHOẢN</div>
+   <button class="nav-btn" onclick="logout()">⇥ Thoát</button>
+  </div>
+ </aside>
 
-<section id="history" class="page">
-<h1>Lịch sử giao dịch</h1>
-<p class="muted">Theo dõi hoạt động ví của bạn.</p>
-<div class="card">
-<div class="tag">TRANSACTION HISTORY</div>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Hoạt động</th><th>Thời gian</th><th>Số tiền</th><th>Trạng thái</th></tr></thead>
-<tbody><tr><td colspan="4" style="text-align:center;color:#91a8ba;padding:35px">Chưa có giao dịch</td></tr></tbody>
-</table>
-</div>
-</div>
-</section>
+ <main class="main">
+  <header class="topbar">
+   <div><h1 id="pageTitle">Dashboard</h1><p class="muted small">Chào mừng đến với NEXUS WALLET</p></div>
+   <div class="user-chip">● <span id="userName">Demo User</span></div>
+  </header>
 
-<section id="admin" class="page">
-<h1>Admin Control</h1>
-<p class="muted">Bảng điều khiển quản trị NEXUS.</p>
-<div class="notice">Đây chỉ là giao diện xem trước công khai. Chưa có xác thực Admin hoặc quyền quản trị. Không nhập mã bí mật tại đây.</div>
-<div class="stats">
-<div class="card stat"><span class="muted">Người dùng</span><strong>—</strong></div>
-<div class="card stat"><span class="muted">Chờ duyệt</span><strong>—</strong></div>
-<div class="card stat"><span class="muted">Giao dịch</span><strong>—</strong></div>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section active">
+   <div class="card balance-card">
+    <div class="balance-row">
+     <div><div class="stat-label">SỐ DƯ HIỆN TẠI · DEMO</div>
+      <div class="stat-value">$0.00</div><div class="small muted">Số dư minh họa, chưa có giá trị thanh toán</div></div>
+     <div class="stat-icon">💳</div>
+    </div>
+   </div>
+   <div class="grid">
+    <div class="card"><div class="stat-icon">✧</div><div class="stat-label">Nhiệm vụ</div><div class="stat-value">0</div><div class="small muted">Đã hoàn thành</div></div>
+    <div class="card"><div class="stat-icon">↗</div><div class="stat-label">Thu nhập</div><div class="stat-value">$0.00</div><div class="small muted">Tổng demo</div></div>
+    <div class="card"><div class="stat-icon">▤</div><div class="stat-label">Giao dịch</div><div class="stat-value">0</div><div class="small muted">Tổng giao dịch</div></div>
+    <div class="card"><div class="stat-icon">◉</div><div class="stat-label">Trạng thái</div><div class="stat-value" style="font-size:18px;color:var(--green)">Demo</div><div class="small muted">Chế độ xem thử</div></div>
+   </div>
+   <div class="section-heading"><h2>Hoạt động tổng quan</h2><span class="status">DỮ LIỆU DEMO</span></div>
+   <div class="card">
+    <div class="stat-label">Biểu đồ hoạt động minh họa</div>
+    <div class="chart">
+     <div class="bar-wrap"><div class="bar" style="height:28%"></div><span>T2</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:45%"></div><span>T3</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:36%"></div><span>T4</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:65%"></div><span>T5</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:52%"></div><span>T6</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:82%"></div><span>T7</span></div>
+     <div class="bar-wrap"><div class="bar" style="height:40%"></div><span>CN</span></div>
+    </div>
+   </div>
+   <div class="section-heading"><h2>Giao dịch gần đây</h2><button class="btn btn-secondary" onclick="navigate('history')">Xem tất cả</button></div>
+   <div class="card empty">Chưa có giao dịch nào.</div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="tasks" class="section">
+   <div class="notice">Các nhiệm vụ dưới đây là nội dung minh họa. Chưa có hệ thống xác minh hoàn thành hoặc cộng thưởng thật.</div>
+   <div class="section-heading"><h2>Danh sách nhiệm vụ</h2><span class="status pending">ĐANG PHÁT TRIỂN</span></div>
+   <div class="task-list">
+    <div class="card task-card">
+     <div class="task-top"><div class="task-icon">🌐</div><div><h3>Gateway Verification</h3><span class="status pending">Sắp ra mắt</span></div></div>
+     <p>Nhiệm vụ xác minh qua cổng đối tác. Tính năng đang được xây dựng.</p>
+     <div class="task-footer"><strong style="color:var(--green)">Phần thưởng: Demo</strong><button class="btn btn-secondary" onclick="comingSoon()">Sắp ra mắt</button></div>
+    </div>
+    <div class="card task-card">
+     <div class="task-top"><div class="task-icon">📋</div><div><h3>Daily Check-in</h3><span class="status pending">Sắp ra mắt</span></div></div>
+     <p>Giao diện điểm danh hằng ngày và theo dõi chuỗi ngày hoạt động.</p>
+     <div class="task-footer"><strong style="color:var(--green)">Phần thưởng: Demo</strong><button class="btn btn-secondary" onclick="comingSoon()">Sắp ra mắt</button></div>
+    </div>
+    <div class="card task-card">
+     <div class="task-top"><div class="task-icon">🎯</div><div><h3>Special Offer</h3><span class="status pending">Sắp ra mắt</span></div></div>
+     <p>Khu vực hiển thị các nhiệm vụ đặc biệt từ đối tác.</p>
+     <div class="task-footer"><strong style="color:var(--green)">Phần thưởng: Demo</strong><button class="btn btn-secondary" onclick="comingSoon()">Sắp ra mắt</button></div>
+    </div>
+    <div class="card task-card">
+     <div class="task-top"><div class="task-icon">⭐</div><div><h3>Community Bonus</h3><span class="status pending">Sắp ra mắt</span></div></div>
+     <p>Khu vực sự kiện cộng đồng và thông báo hoạt động.</p>
+     <div class="task-footer"><strong style="color:var(--green)">Phần thưởng: Demo</strong><button class="btn btn-secondary" onclick="comingSoon()">Sắp ra mắt</button></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" class="section">
+   <div class="notice">Lịch sử sẽ hiển thị giao dịch sau khi backend được kết nối. Hiện chưa có dữ liệu giao dịch thật.</div>
+   <div class="section-heading"><h2>Lịch sử giao dịch</h2><span class="status">0 GIAO DỊCH</span></div>
+   <div class="toolbar">
+    <input id="historySearch" placeholder="Tìm kiếm giao dịch..." oninput="filterHistory()">
+    <select id="historyFilter" onchange="filterHistory()">
+     <option value="all">Tất cả trạng thái</option>
+     <option value="success">Thành công</option>
+     <option value="pending">Đang chờ</option>
+     <option value="failed">Thất bại</option>
+    </select>
+   </div>
+   <div class="table-wrap">
+    <table><thead><tr><th>Mã giao dịch</th><th>Loại</th><th>Số tiền</th><th>Ngày</th><th>Trạng thái</th></tr></thead>
+    <tbody id="historyBody"><tr><td colspan="5" class="empty">Chưa có giao dịch để hiển thị.</td></tr></tbody></table>
+   </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin" class="section">
+   <div class="notice">⚠️ Khu vực Admin chỉ là bản xem trước giao diện. Chưa có đăng nhập quản trị, phân quyền hoặc dữ liệu máy chủ. Không dùng khu vực này để thực hiện thao tác thật.</div>
+   <div class="section-heading"><h2>Tổng quan quản trị</h2><span class="status pending">PREVIEW</span></div>
+   <div class="admin-grid">
+    <div class="card"><div class="stat-label">Tổng người dùng</div><div class="stat-value">0</div><span class="small muted">Dữ liệu demo</span></div>
+    <div class="card"><div class="stat-label">Nhiệm vụ hoạt động</div><div class="stat-value">0</div><span class="small muted">Dữ liệu demo</span></div>
+    <div class="card"><div class="stat-label">Yêu cầu chờ duyệt</div><div class="stat-value">0</div><span class="small muted">Dữ liệu demo</span></div>
+   </div>
+   <div class="section-heading"><h2>Quản lý hệ thống</h2></div>
+   <div class="table-wrap">
+    <table><thead><tr><th>Khu vực</th><th>Mô tả</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody>
+     <tr><td>Người dùng</td><td>Danh sách và trạng thái tài khoản</td><td><span class="status pending">Chưa kết nối</span></td><td>—</td></tr>
+     <tr><td>Nhiệm vụ</td><td>Quản lý nhiệm vụ đối tác</td><td><span class="status pending">Chưa kết nối</span></td><td>—</td></tr>
+     <tr><td>Giao dịch</td><td>Kiểm tra lịch sử giao dịch</td><td><span class="status pending">Chưa kết nối</span></td><td>—</td></tr>
+     <tr><td>Cấu hình</td><td>Cấu hình hệ thống</td><td><span class="status pending">Chưa kết nối</span></td><td>—</td></tr>
+    </tbody></table>
+   </div>
+  </section>
+
+  <div class="footer-note">NEXUS WALLET · DEMO VERSION · NOT A REAL FINANCIAL SERVICE</div>
+ </main>
 </div>
-<div class="card">
-<h3>Quản lý hệ thống</h3>
-<div class="item"><div class="icon">♙</div><div class="info"><b>Quản lý người dùng</b><small>Danh sách tài khoản</small></div><span class="status">CHƯA KẾT NỐI</span></div>
-<div class="item"><div class="icon">✓</div><div class="info"><b>Duyệt tài khoản</b><small>Kiểm tra yêu cầu đăng ký</small></div><span class="status">CHƯA KẾT NỐI</span></div>
-<div class="item"><div class="icon">◷</div><div class="info"><b>Kiểm tra giao dịch</b><small>Lịch sử xác minh phần thưởng</small></div><span class="status">CHƯA KẾT NỐI</span></div>
-</div>
-</section>
-</main>
-<footer>© 2026 NEXUS WALLET · NEON DARK</footer>
+
 <script>
-function show(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
+const $ = id => document.getElementById(id);
+
+function showRegister(){
+ $('loginForm').classList.add('hidden');
+ $('registerForm').classList.remove('hidden');
+}
+function showLogin(){
+ $('registerForm').classList.add('hidden');
+ $('loginForm').classList.remove('hidden');
+}
+function enterPreview(name='Demo User'){
+ $('userName').textContent=name;
+ $('authScreen').classList.add('hidden');
+ $('appScreen').classList.remove('hidden');
+ navigate('dashboard');
+}
+function demoLogin(){
+ const email=$('loginEmail').value.trim();
+ const password=$('loginPassword').value;
+ if(!email || !email.includes('@') || !password){
+  alert('Vui lòng nhập email hợp lệ và mật khẩu demo.');
+  return;
+ }
+ alert('Đây chỉ là đăng nhập mô phỏng, chưa xác thực tài khoản.');
+ enterPreview(email.split('@')[0]);
+}
+function demoRegister(){
+ const name=$('regName').value.trim();
+ const email=$('regEmail').value.trim();
+ const password=$('regPassword').value;
+ if(!name || !email.includes('@') || password.length<6){
+  alert('Vui lòng nhập tên, email hợp lệ và mật khẩu demo tối thiểu 6 ký tự.');
+  return;
+ }
+ // Chỉ lưu tên hiển thị cục bộ; không lưu mật khẩu.
+ alert('Đã tạo hồ sơ xem thử trên giao diện này. Đây chưa phải tài khoản thật.');
+ enterPreview(name);
+}
+function logout(){
+ $('appScreen').classList.add('hidden');
+ $('authScreen').classList.remove('hidden');
+ $('loginPassword').value='';
+}
+function navigate(page){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $(page).classList.add('active');
+ document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ const titles={dashboard:'Dashboard',tasks:'Nhiệm vụ',history:'Lịch sử giao dịch',admin:'Admin'};
+ $('pageTitle').textContent=titles[page]||'Dashboard';
+}
+function comingSoon(){
+ alert('Tính năng này đang được phát triển và chưa hoạt động.');
+}
+function filterHistory(){
+ // Chưa có giao dịch mẫu hoặc dữ liệu máy chủ để lọc.
+ $('historyBody').innerHTML='<tr><td colspan="5" class="empty">Không có giao dịch phù hợp.</td></tr>';
 }
 </script>
 </body>
