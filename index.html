@@ -7,86 +7,139 @@
 <title>NEXUS WALLET</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#06111f;color:#effffb;font-family:Arial,sans-serif}
-header{padding:22px;background:#0b1b2c;border-bottom:1px solid #17443f;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#00e6a0;font-weight:bold;font-size:22px;letter-spacing:2px}
-.avatar{background:#153b43;padding:10px 14px;border-radius:50%}
-main{max-width:1000px;margin:auto;padding:22px}
-h1{font-size:26px;margin-bottom:5px}
+body{margin:0;background:#06111e;color:#effffb;font-family:Arial,sans-serif}
+header{height:70px;background:#0b1c2d;border-bottom:1px solid #194052;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:2px;color:#00e6a0}
+.user{background:#173b47;padding:10px 13px;border-radius:50%}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+h1{font-size:27px;margin:8px 0}
 .muted{color:#91a8ba}
-.balance{background:linear-gradient(130deg,#0d3c3c,#10243d);border:1px solid #087b68;border-radius:20px;padding:25px;margin:24px 0;box-shadow:0 0 25px #00e6a022}
-.balance small{color:#9db9b6}
-.money{font-size:38px;color:#00e6a0;font-weight:bold;margin:12px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#0c1d2e;border:1px solid #19394a;padding:18px;border-radius:15px}
-.card strong{display:block;font-size:22px;margin-top:8px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0}
-nav button{background:#102438;color:#c9e1e4;border:1px solid #1b4050;border-radius:12px;padding:13px 3px;font-size:12px}
-nav button.active{background:#064c40;color:#00e6a0;border-color:#00e6a0}
+.tag{font-size:11px;letter-spacing:1.5px;color:#00e6a0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}
+nav button{padding:13px 3px;border-radius:12px;background:#102438;border:1px solid #1b4050;color:#cce1e9}
+nav button.active{background:#064b40;color:#00e6a0;border-color:#00e6a0}
 .page{display:none}.page.active{display:block}
-.item{background:#0c1d2e;border:1px solid #19394a;padding:16px;border-radius:13px;margin:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.tag{color:#00e6a0;font-size:11px}
-.profile{text-align:center;padding:30px}
-.circle{width:75px;height:75px;border-radius:50%;background:#164c52;display:grid;place-items:center;margin:auto;font-size:30px}
-.notice{background:#382d17;color:#f1d99b;padding:13px;border-radius:12px;font-size:13px;margin:15px 0}
-footer{text-align:center;color:#647e91;padding:30px;font-size:12px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
+.card{background:linear-gradient(145deg,#10283c,#0b1b2b);border:1px solid #1b4050;border-radius:17px;padding:19px;margin:13px 0}
+.balance{background:linear-gradient(120deg,#064b43,#102c46);border-color:#00a982;box-shadow:0 0 30px #00e6a01c}
+.money{font-size:38px;font-weight:bold;color:#00e6a0;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat strong{display:block;font-size:24px;margin-top:10px}
+.green{color:#00e6a0}.purple{color:#b69cff}.blue{color:#63dafa}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{height:155px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:15px 5px 0}
+.bar{width:11%;border-radius:7px 7px 2px 2px;background:linear-gradient(#00e6a0,#087a76);position:relative;min-height:8px}
+.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:#91a8ba}
+.item{display:flex;align-items:center;gap:12px;background:#0c2031;border:1px solid #1b3a4c;padding:15px;border-radius:13px;margin:11px 0}
+.item .info{flex:1;min-width:0}.info small{display:block;color:#91a8ba;margin-top:5px}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#00e6a018;font-size:20px}
+.status{font-size:10px;color:#00e6a0;border:1px solid #00e6a055;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.notice{background:#382e19;color:#f1d99b;padding:13px;border-radius:12px;font-size:13px;margin:14px 0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:470px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid #1b3a4c}
+th{font-size:12px;color:#91a8ba}
+footer{text-align:center;color:#668094;padding:28px;font-size:12px}
+@media(max-width:600px){
+.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}
+.grid2{grid-template-columns:1fr}
+.money{font-size:33px}
+main{padding:20px 13px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ NEXUS WALLET</div><div class="avatar">U</div></header>
+<header>
+<div class="logo">✦ NEXUS WALLET</div>
+<div class="user">U</div>
+</header>
 <main>
-<section id="home" class="page active">
-<p class="tag">NEXUS / DASHBOARD</p>
-<h1>Chào mừng đến NEXUS</h1>
-<p class="muted">Không gian quản lý ví kỹ thuật số của bạn.</p>
-<div class="balance">
-<small>SỐ DƯ HIỆN TẠI · DEMO</small>
+<div class="tag">YOUR DIGITAL WALLET</div>
+<nav>
+<button class="active" onclick="show('dashboard',this)">⌂ Trang chủ</button>
+<button onclick="show('tasks',this)">✧ Nhiệm vụ</button>
+<button onclick="show('history',this)">◷ Lịch sử</button>
+<button onclick="show('admin',this)">⚙ Admin</button>
+</nav>
+
+<section id="dashboard" class="page active">
+<h1>Dashboard</h1>
+<p class="muted">Chào mừng đến với không gian NEXUS.</p>
+<div class="card balance">
+<div class="tag">TOTAL WALLET BALANCE · DEMO</div>
 <div class="money">$0.00</div>
-<span class="muted">Dữ liệu minh họa, chưa phải số dư thật</span>
+<span class="muted">Số dư minh họa · Chưa phải tiền thật</span>
 </div>
 <div class="stats">
-<div class="card"><span class="muted">Tổng phần thưởng</span><strong style="color:#00e6a0">$0.00</strong></div>
-<div class="card"><span class="muted">Nhiệm vụ hoàn thành</span><strong>0</strong></div>
-<div class="card"><span class="muted">Trạng thái</span><strong style="color:#00e6a0">Demo</strong></div>
+<div class="card stat"><span class="muted">Tổng phần thưởng</span><strong class="green">$0.00</strong></div>
+<div class="card stat"><span class="muted">Nhiệm vụ</span><strong class="purple">0</strong></div>
+<div class="card stat"><span class="muted">Giao dịch</span><strong class="blue">0</strong></div>
 </div>
-<h3>Hoạt động nổi bật</h3>
-<div class="item"><span>✧ Nhiệm vụ Gateway</span><span class="tag">SẮP RA MẮT</span></div>
+<div class="grid2">
+<div class="card">
+<h3>Hoạt động</h3>
+<div class="chart">
+<div class="bar" style="height:25%"><span>T2</span></div>
+<div class="bar" style="height:45%"><span>T3</span></div>
+<div class="bar" style="height:32%"><span>T4</span></div>
+<div class="bar" style="height:65%"><span>T5</span></div>
+<div class="bar" style="height:42%"><span>T6</span></div>
+<div class="bar" style="height:80%"><span>T7</span></div>
+<div class="bar" style="height:55%"><span>CN</span></div>
+</div>
+<p class="muted" style="font-size:11px">Biểu đồ mẫu, chưa lấy dữ liệu thật.</p>
+</div>
+<div class="card">
+<h3>Trạng thái ví</h3>
+<p class="green">● Giao diện đang hoạt động</p>
+<p class="muted">Tài khoản: Demo</p>
+<p class="muted">Appwrite: Chưa kết nối</p>
+</div>
+</div>
 </section>
+
 <section id="tasks" class="page">
-<p class="tag">NEXUS / TASKS</p><h1>Nhiệm vụ</h1>
-<p class="muted">Danh sách nhiệm vụ trên hệ thống.</p>
-<div class="notice">Đây là bản xem trước. Chưa có nhiệm vụ hoặc phần thưởng thật.</div>
-<div class="item"><span>🛡 Xác minh Gateway</span><span class="tag">ĐANG PHÁT TRIỂN</span></div>
-<div class="item"><span>✦ Sự kiện NEXUS</span><span class="tag">SẮP RA MẮT</span></div>
+<h1>Nhiệm vụ</h1>
+<p class="muted">Khám phá các hoạt động trên NEXUS.</p>
+<div class="notice">Các nhiệm vụ và phần thưởng dưới đây chỉ là bản xem trước. Chưa có ghi nhận hoàn thành hoặc trả thưởng thật.</div>
+<div class="item"><div class="icon">🛡</div><div class="info"><b>Gateway Verification</b><small>Xác minh hoàn thành qua máy chủ</small></div><span class="status">ĐANG PHÁT TRIỂN</span></div>
+<div class="item"><div class="icon">✦</div><div class="info"><b>NEXUS Community</b><small>Nhiệm vụ cộng đồng</small></div><span class="status">SẮP RA MẮT</span></div>
+<div class="item"><div class="icon">◎</div><div class="info"><b>Special Event</b><small>Sự kiện đặc biệt</small></div><span class="status">SẮP RA MẮT</span></div>
 </section>
+
 <section id="history" class="page">
-<p class="tag">NEXUS / HISTORY</p><h1>Lịch sử</h1>
-<div class="card" style="text-align:center;padding:35px">
-<div style="font-size:35px">◷</div><h3>Chưa có giao dịch</h3>
-<p class="muted">Lịch sử sẽ xuất hiện khi hệ thống được kết nối.</p>
+<h1>Lịch sử giao dịch</h1>
+<p class="muted">Theo dõi hoạt động ví của bạn.</p>
+<div class="card">
+<div class="tag">TRANSACTION HISTORY</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Hoạt động</th><th>Thời gian</th><th>Số tiền</th><th>Trạng thái</th></tr></thead>
+<tbody><tr><td colspan="4" style="text-align:center;color:#91a8ba;padding:35px">Chưa có giao dịch</td></tr></tbody>
+</table>
+</div>
 </div>
 </section>
-<section id="profile" class="page">
-<p class="tag">NEXUS / PROFILE</p><h1>Hồ sơ</h1>
-<div class="card profile"><div class="circle">U</div><h2>Khách demo</h2><span class="tag">CHƯA ĐĂNG NHẬP</span><p class="muted">Thông tin tài khoản sẽ được cập nhật sau.</p></div>
-</section>
+
 <section id="admin" class="page">
-<p class="tag">NEXUS / ADMIN</p><h1>Quản trị hệ thống</h1>
-<div class="notice">Bản xem trước công khai. Chưa có xác thực hoặc quyền Admin. Không nhập mã bí mật tại đây.</div>
-<div class="card"><p>Người dùng: —</p><p>Yêu cầu chờ duyệt: —</p><p>Giao dịch: —</p></div>
+<h1>Admin Control</h1>
+<p class="muted">Bảng điều khiển quản trị NEXUS.</p>
+<div class="notice">Đây chỉ là giao diện xem trước công khai. Chưa có xác thực Admin hoặc quyền quản trị. Không nhập mã bí mật tại đây.</div>
+<div class="stats">
+<div class="card stat"><span class="muted">Người dùng</span><strong>—</strong></div>
+<div class="card stat"><span class="muted">Chờ duyệt</span><strong>—</strong></div>
+<div class="card stat"><span class="muted">Giao dịch</span><strong>—</strong></div>
+</div>
+<div class="card">
+<h3>Quản lý hệ thống</h3>
+<div class="item"><div class="icon">♙</div><div class="info"><b>Quản lý người dùng</b><small>Danh sách tài khoản</small></div><span class="status">CHƯA KẾT NỐI</span></div>
+<div class="item"><div class="icon">✓</div><div class="info"><b>Duyệt tài khoản</b><small>Kiểm tra yêu cầu đăng ký</small></div><span class="status">CHƯA KẾT NỐI</span></div>
+<div class="item"><div class="icon">◷</div><div class="info"><b>Kiểm tra giao dịch</b><small>Lịch sử xác minh phần thưởng</small></div><span class="status">CHƯA KẾT NỐI</span></div>
+</div>
 </section>
-<nav>
-<button class="active" onclick="go('home',this)">⌂<br>Trang chủ</button>
-<button onclick="go('tasks',this)">✧<br>Nhiệm vụ</button>
-<button onclick="go('history',this)">◷<br>Lịch sử</button>
-<button onclick="go('profile',this)">♙<br>Hồ sơ</button>
-<button onclick="go('admin',this)">⚙<br>Admin</button>
-</nav>
 </main>
 <footer>© 2026 NEXUS WALLET · NEON DARK</footer>
 <script>
-function go(id,btn){
+function show(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
