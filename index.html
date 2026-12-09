@@ -21,9 +21,7 @@
 }
 *{box-sizing:border-box}
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
+  margin:0;background:var(--bg);color:var(--text);
   font-family:Inter,Arial,sans-serif;
 }
 button,input{font:inherit}
@@ -38,7 +36,7 @@ button{cursor:pointer}
   width:42px;height:42px;border-radius:13px;
   background:var(--purple);display:grid;place-items:center;font-size:22px;
 }
-.status{color:#8ee5b3;font-size:12px}
+.status{color:#9baac2;font-size:12px}
 .hero{margin-bottom:25px}
 .hero h1{font-size:clamp(27px,5vw,39px);margin:0 0 9px}
 .hero p,.muted{color:var(--muted)}
@@ -73,7 +71,7 @@ input:focus{border-color:var(--purple)}
 .field-label{font-size:13px;color:var(--muted)}
 .page{display:none}
 .page.active{display:block}
-.login-wrap{max-width:460px;margin:55px auto}
+.login-wrap{max-width:500px;margin:55px auto}
 .login-wrap .card{padding:28px}
 .google-btn {
   width:100%;padding:14px;background:white;color:#222;
@@ -95,7 +93,14 @@ input:focus{border-color:var(--purple)}
 .success{color:#8ee5b3;font-size:13px}
 .small{font-size:12px}
 #appArea{display:none}
-#turnstile{margin:12px 0}
+#turnstile{margin:15px 0;min-height:65px}
+.divider {
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:12px;margin:20px 0;
+}
+.divider:before,.divider:after {
+  content:"";height:1px;background:var(--border);flex:1;
+}
 @media(max-width:650px){
  .app{padding:15px}
  .grid{grid-template-columns:1fr}
@@ -117,11 +122,29 @@ input:focus{border-color:var(--purple)}
   <span class="status" id="connectionStatus">● Not connected</span>
 </header>
 
+<!-- LOGIN -->
 <section id="loginArea" class="login-wrap">
   <div class="card">
     <div class="logo">◈</div>
+
     <h1>Welcome back.</h1>
     <p class="muted">Your wallet, simplified.</p>
+
+    <label class="field-label" for="userIdInput">User ID</label>
+    <input
+      id="userIdInput"
+      type="text"
+      placeholder="Enter your User ID"
+      autocomplete="off"
+    >
+
+    <div class="divider">SECURITY VERIFICATION</div>
+
+    <div id="turnstile"></div>
+
+    <p class="notice">
+      Complete CAPTCHA before continuing.
+    </p>
 
     <button class="google-btn" id="googleLogin">
       <span>G</span> Continue with Google
@@ -131,11 +154,25 @@ input:focus{border-color:var(--purple)}
       Sign in using your Google account connected to Appwrite.
       No Google password is requested or stored by this website.
     </p>
+
+    <p class="muted small" id="loginAccount"></p>
+
+    <button
+      class="primary"
+      id="verifyButton"
+      style="width:100%;margin-top:14px"
+    >
+      Verify & Continue
+    </button>
+
     <p class="error" id="loginError"></p>
+    <p class="success" id="loginSuccess"></p>
   </div>
 </section>
 
+<!-- DASHBOARD -->
 <main id="appArea">
+
   <section class="hero">
     <h1>Your wallet, simplified.</h1>
     <p>Welcome, <strong id="userName">User</strong></p>
@@ -146,7 +183,6 @@ input:focus{border-color:var(--purple)}
     <button class="active" data-page="dashboard">Dashboard</button>
     <button data-page="tasks">Tasks</button>
     <button data-page="history">History</button>
-    <button data-page="admin">Admin</button>
   </nav>
 
   <section id="dashboard" class="page active">
@@ -156,6 +192,7 @@ input:focus{border-color:var(--purple)}
         <div class="balance" id="balance">$0.00</div>
         <p class="muted small">Appwrite wallet balance</p>
       </div>
+
       <div class="card">
         <div class="label">ACCOUNT STATUS</div>
         <div class="big-number" id="walletStatus">Loading</div>
@@ -166,12 +203,18 @@ input:focus{border-color:var(--purple)}
     <div class="card">
       <div class="row">
         <h3>Account overview</h3>
-        <span class="pill">Connected</span>
+        <span class="pill">Verified</span>
       </div>
-      <div class="item"><span class="muted">User ID</span><span id="userId">—</span></div>
-      <div class="item"><span class="muted">Repository</span><span>Wallet_login_user</span></div>
-      <div class="item"><span class="muted">Access</span><span id="accessType">User</span></div>
-      <button class="primary" id="refreshButton">Refresh wallet</button>
+
+      <div class="item">
+        <span class="muted">User ID</span>
+        <span id="userId">—</span>
+      </div>
+
+      <div class="item">
+        <span class="muted">Access</span>
+        <span id="accessType">User</span>
+      </div>
     </div>
   </section>
 
@@ -179,7 +222,10 @@ input:focus{border-color:var(--purple)}
     <div class="card">
       <h3>Tasks</h3>
       <p class="muted">Task rewards are not enabled yet.</p>
-      <p class="notice">No reward will be added until a verified task and reward workflow is configured on the server.</p>
+      <p class="notice">
+        Rewards will only be available after a verified task
+        and server-side reward workflow are configured.
+      </p>
     </div>
   </section>
 
@@ -190,24 +236,11 @@ input:focus{border-color:var(--purple)}
     </div>
   </section>
 
-  <section id="admin" class="page">
-    <div class="card">
-      <h3>Admin verification</h3>
-      <label class="field-label">Admin User ID</label>
-      <input id="adminUserId" placeholder="Enter Admin User ID">
-      <label class="field-label">Repository Wallet</label>
-      <input value="Wallet_login_user" readonly>
-      <div id="turnstile"></div>
-      <button class="primary" id="verifyAdmin">Verify & load wallet</button>
-      <p class="error" id="adminError"></p>
-      <p class="success" id="adminSuccess"></p>
-    </div>
-  </section>
-
   <div class="card row">
     <span class="muted small">NEXUS WALLET</span>
     <button class="secondary" id="logoutButton">Sign out</button>
   </div>
+
 </main>
 </div>
 
@@ -221,6 +254,7 @@ input:focus{border-color:var(--purple)}
   };
 
   const { Client, Account, OAuthProvider } = Appwrite;
+
   const client = new Client()
     .setEndpoint(CONFIG.endpoint)
     .setProject(CONFIG.projectId);
@@ -230,27 +264,27 @@ input:focus{border-color:var(--purple)}
   let currentUser = null;
   let captchaToken = '';
   let captchaWidget = null;
-  let walletData = null;
 
   const $ = id => document.getElementById(id);
 
-  function showError(id, message) {
-    $(id).textContent = message || '';
+  function showError(message) {
+    $('loginError').textContent = message || '';
   }
 
   function money(cents) {
-    const value = Number(cents || 0) / 100;
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD'
-    }).format(value);
+    }).format(Number(cents || 0) / 100);
   }
 
   async function getJWT() {
     const result = await account.createJWT();
+
     if (!result || !result.jwt) {
       throw new Error('Could not create Appwrite user JWT.');
     }
+
     return result.jwt;
   }
 
@@ -269,7 +303,9 @@ input:focus{border-color:var(--purple)}
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.message || `Request failed (${response.status})`);
+      throw new Error(
+        result.message || `Request failed (${response.status})`
+      );
     }
 
     return result;
@@ -277,7 +313,7 @@ input:focus{border-color:var(--purple)}
 
   function renderHistory(rows) {
     const container = $('historyList');
-    container.innerHTML = '';
+    container.replaceChildren();
 
     if (!rows || !rows.length) {
       container.textContent = 'No transactions yet.';
@@ -289,8 +325,10 @@ input:focus{border-color:var(--purple)}
       item.className = 'item';
 
       const left = document.createElement('div');
+
       const title = document.createElement('strong');
-      title.textContent = row.description || row.type || 'Transaction';
+      title.textContent =
+        row.description || row.type || 'Transaction';
 
       const date = document.createElement('div');
       date.className = 'muted small';
@@ -309,34 +347,28 @@ input:focus{border-color:var(--purple)}
   }
 
   function renderWallet(data) {
-    walletData = data;
-    $('balance').textContent = money(data.wallet?.balanceCents);
-    $('walletStatus').textContent = data.wallet?.status || 'New';
-    $('userName').textContent = data.user?.name || 'User';
-    $('userEmail').textContent = data.user?.email || '';
-    $('userId').textContent = data.user?.id || '';
-    $('accessType').textContent = data.isAdmin ? 'Administrator' : 'User';
+    $('balance').textContent =
+      money(data.wallet?.balanceCents);
+
+    $('walletStatus').textContent =
+      data.wallet?.status || 'New';
+
+    $('userName').textContent =
+      data.user?.name || 'User';
+
+    $('userEmail').textContent =
+      data.user?.email || '';
+
+    $('userId').textContent =
+      data.user?.id || '';
+
+    $('accessType').textContent =
+      data.isAdmin ? 'Administrator' : 'User';
+
     renderHistory(data.history || []);
+
     $('connectionStatus').textContent = '● Connected';
     $('connectionStatus').style.color = '#8ee5b3';
-  }
-
-  async function loadWallet() {
-    if (!currentUser) throw new Error('Please sign in first.');
-
-    if (!captchaToken) {
-      throw new Error('Please complete the CAPTCHA first.');
-    }
-
-    const result = await callFunction('/wallet', {
-      email: currentUser.email,
-      adminUserId: $('adminUserId').value.trim(),
-      repositoryWalletName: 'Wallet_login_user',
-      captchaToken
-    });
-
-    renderWallet(result);
-    return result;
   }
 
   function showApp() {
@@ -349,97 +381,143 @@ input:focus{border-color:var(--purple)}
     $('appArea').style.display = 'none';
   }
 
+  function setupCaptcha() {
+    if (captchaWidget || !window.turnstile) return;
+
+    if (CONFIG.turnstileSiteKey === 'YOUR_TURNSTILE_SITE_KEY') {
+      showError('Configure your Turnstile Site Key in index.html.');
+      return;
+    }
+
+    captchaWidget = window.turnstile.render('#turnstile', {
+      sitekey: CONFIG.turnstileSiteKey,
+
+      callback: token => {
+        captchaToken = token;
+        showError('');
+      },
+
+      'expired-callback': () => {
+        captchaToken = '';
+      },
+
+      'error-callback': () => {
+        captchaToken = '';
+        showError('CAPTCHA could not load. Please retry.');
+      }
+    });
+  }
+
+  function waitForCaptcha() {
+    let attempts = 0;
+
+    const timer = setInterval(() => {
+      attempts++;
+
+      if (window.turnstile) {
+        clearInterval(timer);
+        setupCaptcha();
+      } else if (attempts >= 40) {
+        clearInterval(timer);
+        showError('CAPTCHA failed to load. Please reload the page.');
+      }
+    }, 500);
+  }
+
   async function checkSession() {
     try {
       currentUser = await account.get();
-      showApp();
-      $('userName').textContent = currentUser.name || 'User';
-      $('userEmail').textContent = currentUser.email || '';
-      $('userId').textContent = currentUser.$id;
-      setupCaptcha();
+
+      $('loginAccount').textContent =
+        'Google account: ' + currentUser.email;
+
+      $('connectionStatus').textContent = '● Google connected';
+      $('connectionStatus').style.color = '#8ee5b3';
+
     } catch {
       currentUser = null;
-      showLogin();
+
+      $('loginAccount').textContent =
+        'Google account: Not signed in';
+
+      $('connectionStatus').textContent = '● Not connected';
+      $('connectionStatus').style.color = '#9baac2';
     }
-  }
 
-  function setupCaptcha() {
-    const timer = setInterval(() => {
-      if (window.turnstile && !captchaWidget) {
-        clearInterval(timer);
-
-        if (CONFIG.turnstileSiteKey === 'YOUR_TURNSTILE_SITE_KEY') {
-          showError('adminError', 'Configure your Cloudflare Turnstile site key in index.html.');
-          return;
-        }
-
-        captchaWidget = window.turnstile.render('#turnstile', {
-          sitekey: CONFIG.turnstileSiteKey,
-          callback: token => {
-            captchaToken = token;
-            showError('adminError', '');
-          },
-          'expired-callback': () => {
-            captchaToken = '';
-          },
-          'error-callback': () => {
-            captchaToken = '';
-            showError('adminError', 'CAPTCHA could not load. Please retry.');
-          }
-        });
-      }
-    }, 300);
+    showLogin();
+    waitForCaptcha();
   }
 
   $('googleLogin').addEventListener('click', async () => {
-    showError('loginError', '');
+    showError('');
 
     try {
       await account.createOAuth2Session(
         OAuthProvider.Google,
-        window.location.origin,
-        window.location.origin + '/?login=failed'
+        window.location.origin + window.location.pathname,
+        window.location.origin + window.location.pathname + '?login=failed'
       );
     } catch (err) {
-      showError('loginError', err.message);
+      showError(err.message);
+    }
+  });
+
+  $('verifyButton').addEventListener('click', async () => {
+    showError('');
+    $('loginSuccess').textContent = '';
+
+    try {
+      $('verifyButton').disabled = true;
+      $('verifyButton').textContent = 'Verifying...';
+
+      if (!currentUser) {
+        throw new Error('Please sign in with Google first.');
+      }
+
+      const userId = $('userIdInput').value.trim();
+
+      if (!userId) {
+        throw new Error('Please enter your User ID.');
+      }
+
+      if (!captchaToken) {
+        throw new Error('Please complete CAPTCHA first.');
+      }
+
+      const result = await callFunction('/wallet', {
+        email: currentUser.email,
+        userId: userId,
+        captchaToken: captchaToken
+      });
+
+      renderWallet(result);
+      showApp();
+
+    } catch (err) {
+      showError(err.message);
+
+      if (window.turnstile && captchaWidget !== null) {
+        window.turnstile.reset(captchaWidget);
+        captchaToken = '';
+      }
+
+    } finally {
+      $('verifyButton').disabled = false;
+      $('verifyButton').textContent = 'Verify & Continue';
     }
   });
 
   document.querySelectorAll('.nav button').forEach(button => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav button')
+        .forEach(b => b.classList.remove('active'));
+
+      document.querySelectorAll('.page')
+        .forEach(p => p.classList.remove('active'));
 
       button.classList.add('active');
       $(button.dataset.page).classList.add('active');
     });
-  });
-
-  $('verifyAdmin').addEventListener('click', async () => {
-    showError('adminError', '');
-    showError('adminSuccess', '');
-
-    try {
-      $('verifyAdmin').disabled = true;
-      $('verifyAdmin').textContent = 'Verifying...';
-
-      const data = await loadWallet();
-      showError('adminSuccess', 'Admin verified. Wallet data loaded.');
-      document.querySelector('[data-page="dashboard"]').click();
-    } catch (err) {
-      showError('adminError', err.message);
-    } finally {
-      $('verifyAdmin').disabled = false;
-      $('verifyAdmin').textContent = 'Verify & load wallet';
-    }
-  });
-
-  $('refreshButton').addEventListener('click', async () => {
-    try {
-      await loadWallet();
-    } catch (err) {
-      alert(err.message);
-    }
   });
 
   $('logoutButton').addEventListener('click', async () => {
@@ -451,7 +529,15 @@ input:focus{border-color:var(--purple)}
 
     currentUser = null;
     captchaToken = '';
-    captchaWidget = null;
+
+    if (window.turnstile && captchaWidget !== null) {
+      window.turnstile.reset(captchaWidget);
+    }
+
+    $('userIdInput').value = '';
+    $('loginAccount').textContent = 'Google account: Not signed in';
+    $('connectionStatus').textContent = '● Not connected';
+
     showLogin();
   });
 
