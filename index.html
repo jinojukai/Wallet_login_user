@@ -200,26 +200,20 @@ input:focus{border-color:var(--purple)}
     <h1>Welcome back.</h1>
     <p class="muted">Your wallet, simplified.</p>
 
-    <label class="field-label" for="emailInput">
-      Email address
-    </label>
+    <label class="field-label" for="emailInput">Email address</label>
     <input
       id="emailInput"
       type="email"
       placeholder="Enter your email address"
       autocomplete="email"
-      required
     >
 
-    <label class="field-label" for="userIdInput">
-      User ID
-    </label>
+    <label class="field-label" for="userIdInput">User ID</label>
     <input
       id="userIdInput"
       type="text"
       placeholder="Enter your User ID"
       autocomplete="off"
-      required
     >
 
     <div class="divider">SECURITY VERIFICATION</div>
@@ -236,7 +230,7 @@ input:focus{border-color:var(--purple)}
 
     <p class="notice" style="margin-top:20px">
       Sign in using your Google account connected to Appwrite.
-      Your Google password is never requested or stored by this website.
+      No Google password is requested or stored by this website.
     </p>
 
     <button
@@ -382,7 +376,13 @@ input:focus{border-color:var(--purple)}
       body: JSON.stringify(body)
     });
 
-    const result = await response.json();
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(`Server returned an invalid response (${response.status}).`);
+    }
 
     if (!response.ok || !result.success) {
       throw new Error(
@@ -523,20 +523,6 @@ input:focus{border-color:var(--purple)}
     showError('');
     $('loginSuccess').textContent = '';
 
-    const email = $('emailInput').value.trim();
-
-    if (!email) {
-      showError('Please enter your email address first.');
-      $('emailInput').focus();
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showError('Please enter a valid email address.');
-      $('emailInput').focus();
-      return;
-    }
-
     try {
       await account.createOAuth2Session(
         OAuthProvider.Google,
@@ -544,7 +530,7 @@ input:focus{border-color:var(--purple)}
         window.location.origin + window.location.pathname + '?login=failed'
       );
     } catch (err) {
-      showError(err.message);
+      showError(err.message || 'Google sign-in failed.');
     }
   });
 
@@ -596,7 +582,7 @@ input:focus{border-color:var(--purple)}
       showApp();
 
     } catch (err) {
-      showError(err.message);
+      showError(err.message || 'Verification failed.');
 
       if (window.turnstile && captchaWidget !== null) {
         window.turnstile.reset(captchaWidget);
@@ -641,6 +627,9 @@ input:focus{border-color:var(--purple)}
 
     $('connectionStatus').textContent = '● Not connected';
     $('connectionStatus').style.color = '#9baac2';
+
+    showError('');
+    $('loginSuccess').textContent = '';
 
     showLogin();
   });
