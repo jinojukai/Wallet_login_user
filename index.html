@@ -1,596 +1,462 @@
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS WALLET</title>
 
 <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <style>
 :root {
-  --bg:#070b18;
-  --panel:#10182b;
-  --panel2:#17233b;
-  --text:#edf4ff;
-  --muted:#91a1bd;
-  --cyan:#35e5ff;
-  --blue:#6685ff;
-  --green:#35e6a0;
-  --red:#ff6685;
-  --line:rgba(255,255,255,.09);
+  --bg:#101827;
+  --panel:#1b2940;
+  --panel2:#202f48;
+  --purple:#7167f5;
+  --text:#f5f7ff;
+  --muted:#9baac2;
+  --border:#2b3a54;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  background:radial-gradient(circle at 15% 0%,#14294b 0,transparent 35%),var(--bg);
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
   color:var(--text);
-  font-family:Arial,system-ui,sans-serif;
+  font-family:Inter,Arial,sans-serif;
 }
 button,input{font:inherit}
 button{cursor:pointer}
-.hidden{display:none!important}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px}
-.logo{
+.app{max-width:1150px;margin:auto;padding:22px}
+.topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;margin-bottom:38px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.logo {
   width:42px;height:42px;border-radius:13px;
-  display:grid;place-items:center;color:#06111b;font-size:22px;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  background:var(--purple);display:grid;place-items:center;font-size:22px;
 }
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.auth-card{
-  width:min(460px,100%);padding:30px;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:23px;box-shadow:0 25px 80px #0007;
+.status{color:#8ee5b3;font-size:12px}
+.hero{margin-bottom:25px}
+.hero h1{font-size:clamp(27px,5vw,39px);margin:0 0 9px}
+.hero p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:19px;padding:22px;margin-bottom:16px;
 }
-.auth-card .brand{justify-content:center;margin-bottom:28px}
-.auth-card h1{text-align:center;font-size:26px;margin-bottom:9px}
-.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:24px}
-.google{
-  width:100%;padding:14px;border:0;border-radius:12px;
-  background:white;color:#222;font-weight:800;
+.card h3{margin:0 0 17px;font-size:15px}
+.label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.balance{font-size:34px;font-weight:800;margin-top:12px}
+.big-number{font-size:27px;font-weight:750;margin-top:12px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.nav button,.secondary {
+  background:var(--panel2);color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;
+  padding:12px 16px;
 }
-.google:hover{background:#e9edf4}
-.divider{display:flex;align-items:center;gap:12px;margin:21px 0;color:var(--muted);font-size:11px}
-.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
-.field{margin:15px 0}
-.field label{display:block;font-size:13px;color:#bdcce2;margin-bottom:8px}
-.field input{
-  width:100%;padding:14px;border:1px solid var(--line);
-  border-radius:11px;background:#090f1e;color:white;outline:none;
+.nav button.active,.primary {
+  background:var(--purple);color:white;border-color:var(--purple);
 }
-.field input:focus{border-color:var(--cyan)}
-.field input[readonly]{color:var(--cyan);background:#0d1b2c}
-.btn{
-  border:0;border-radius:11px;padding:13px 17px;
-  background:linear-gradient(110deg,var(--cyan),var(--blue));
-  color:#06111b;font-weight:850;
+.primary {
+  border:0;border-radius:12px;padding:13px 18px;font-weight:700;
 }
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-full{width:100%}
-.btn-secondary{background:#202d47;color:#e4edff;border:1px solid var(--line)}
-.captcha{display:flex;justify-content:center;margin:18px 0;min-height:65px}
-.message{font-size:13px;line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
-.error{color:var(--red)}
-.success{color:var(--green)}
-.note{
-  padding:13px;margin-top:18px;border-radius:11px;
-  background:#35e5ff0b;border:1px solid #35e5ff25;
-  color:#b9dce9;font-size:12px;line-height:1.7;
+button:disabled{opacity:.55;cursor:not-allowed}
+input {
+  width:100%;padding:14px;margin:8px 0 16px;
+  color:white;background:#111e32;border:1px solid var(--border);
+  border-radius:11px;outline:none;
 }
-.topbar{
-  height:70px;padding:0 5%;display:flex;align-items:center;
-  justify-content:space-between;position:sticky;top:0;z-index:5;
-  background:#070b18ed;border-bottom:1px solid var(--line);
-  backdrop-filter:blur(15px);
-}
-.user-chip{display:flex;align-items:center;gap:10px;font-size:13px}
-.avatar{
-  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(135deg,#315d9d,#20c9d9);font-weight:bold;
-}
-.layout{
-  max-width:1250px;margin:auto;padding:28px 20px;
-  display:grid;grid-template-columns:220px 1fr;gap:22px;
-}
-.sidebar{
-  height:max-content;position:sticky;top:90px;padding:12px;
-  background:var(--panel);border:1px solid var(--line);border-radius:17px;
-}
-.nav{
-  width:100%;padding:13px;text-align:left;border:0;border-radius:10px;
-  background:none;color:var(--muted);font-weight:700;margin:3px 0;
-}
-.nav:hover,.nav.active{background:#35e5ff12;color:var(--cyan)}
+input:focus{border-color:var(--purple)}
+.field-label{font-size:13px;color:var(--muted)}
 .page{display:none}
 .page.active{display:block}
-.heading{margin-bottom:22px}
-.heading h1{font-size:27px;margin-bottom:7px}
-.heading p{font-size:14px;color:var(--muted)}
-.hero{
-  padding:25px;border:1px solid #35e5ff35;border-radius:18px;
-  background:linear-gradient(120deg,#1c4b70aa,#242e5aaa);
-  margin-bottom:20px;
+.login-wrap{max-width:460px;margin:55px auto}
+.login-wrap .card{padding:28px}
+.google-btn {
+  width:100%;padding:14px;background:white;color:#222;
+  border:0;border-radius:12px;font-weight:700;
 }
-.balance-label{font-size:13px;color:#c4d7ed}
-.balance{font-size:35px;font-weight:900;margin:10px 0}
-.balance span{font-size:14px;color:var(--cyan)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
-.stat,.panel,.task{
-  padding:19px;background:var(--panel);
-  border:1px solid var(--line);border-radius:16px;
+.google-btn span{margin-right:9px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item {
+  padding:14px 0;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;gap:12px;
 }
-.stat-label{font-size:13px;color:var(--muted)}
-.stat-value{font-size:23px;font-weight:850;margin-top:9px}
-.panel{margin-bottom:18px}
-.section-title{font-size:17px;margin-bottom:15px}
-.task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.task-icon{
-  width:42px;height:42px;display:grid;place-items:center;
-  background:#35e5ff16;border-radius:12px;font-size:20px;
+.item:last-child{border:0}
+.pill {
+  padding:5px 9px;border-radius:20px;background:#243e39;
+  color:#8ee5b3;font-size:11px;
 }
-.task h3{font-size:16px;margin:12px 0 7px}
-.task p{font-size:13px;line-height:1.6;color:var(--muted)}
-.reward{color:var(--green);font-size:13px;font-weight:bold}
-.task .btn{width:100%;margin-top:15px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:440px}
-th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
-th{color:var(--muted)}
-.status{color:var(--green)}
-.footer{text-align:center;padding:20px;color:#66758f;font-size:12px}
-@media(max-width:750px){
-  .layout{grid-template-columns:1fr;padding:15px;gap:14px}
-  .sidebar{position:static;display:flex;overflow-x:auto;padding:7px}
-  .nav{white-space:nowrap;width:auto;padding:11px}
-  .stats{grid-template-columns:1fr 1fr}
-  .task-grid{grid-template-columns:1fr}
-  .topbar{padding:0 15px}
-  .auth-card{padding:23px 18px}
-  .user-chip span{display:none}
+.error{color:#ff9696;font-size:13px;white-space:pre-wrap}
+.success{color:#8ee5b3;font-size:13px}
+.small{font-size:12px}
+#appArea{display:none}
+#turnstile{margin:12px 0}
+@media(max-width:650px){
+ .app{padding:15px}
+ .grid{grid-template-columns:1fr}
+ .topbar{margin-bottom:27px}
+ .balance{font-size:30px}
+ .nav button{flex:1;padding:11px 8px;font-size:12px}
 }
 </style>
 </head>
 
 <body>
-
-<!-- LOGIN -->
-<section id="authScreen" class="auth-wrap">
-<div class="auth-card">
-
-  <div class="brand">
-    <div class="logo">N</div>
-    <span>NEXUS WALLET</span>
-  </div>
-
-  <h1>Admin Login</h1>
-  <p class="subtitle">Đăng nhập Google và xác minh quyền quản trị.</p>
-
-  <button id="googleButton" class="google" type="button">
-    G &nbsp; Đăng nhập bằng Google
-  </button>
-
-  <div class="divider">THÔNG TIN XÁC MINH</div>
-
-  <form id="verifyForm">
-
-    <div class="field">
-      <label for="email">Email Google</label>
-      <input id="email" type="email" placeholder="name@gmail.com" required>
-    </div>
-
-    <div class="field">
-      <label for="adminId">Admin User ID</label>
-      <input id="adminId" type="text" placeholder="Nhập Admin User ID" required>
-    </div>
-
-    <div class="field">
-      <label for="repoName">Repository Wallet</label>
-      <input id="repoName" type="text" value="Wallet_login_user" readonly>
-    </div>
-
-    <div class="captcha">
-      <div class="cf-turnstile"
-        data-sitekey="YOUR_TURNSTILE_SITE_KEY"
-        data-callback="captchaSuccess"
-        data-expired-callback="captchaExpired">
-      </div>
-    </div>
-
-    <p id="message" class="message" role="status"></p>
-
-    <button id="verifyButton" class="btn btn-full" type="submit">
-      XÁC MINH TÀI KHOẢN
-    </button>
-  </form>
-
-  <div class="note">
-    Không yêu cầu mật khẩu Google hoặc mật khẩu GitHub.
-    Repository Wallet chỉ là tên nhận diện, không phải mật khẩu.
-    Quyền Admin phải được backend xác minh.
-  </div>
-</div>
-</section>
-
-<!-- APPLICATION -->
-<section id="appScreen" class="hidden">
+<div class="app">
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo">N</div>
-    <span>NEXUS</span>
+    <div class="logo">◈</div>
+    <span>NEXUS WALLET</span>
   </div>
-  <div class="user-chip">
-    <div class="avatar" id="avatar">A</div>
-    <span id="userName">Admin</span>
-    <button class="btn btn-secondary" id="logoutButton">Đăng xuất</button>
-  </div>
+  <span class="status" id="connectionStatus">● Not connected</span>
 </header>
 
-<div class="layout">
+<section id="loginArea" class="login-wrap">
+  <div class="card">
+    <div class="logo">◈</div>
+    <h1>Welcome back.</h1>
+    <p class="muted">Your wallet, simplified.</p>
 
-  <aside class="sidebar">
-    <button class="nav active" data-page="dashboard">⌂ Tổng quan</button>
-    <button class="nav" data-page="tasks">✦ Nhiệm vụ</button>
-    <button class="nav" data-page="history">◷ Lịch sử</button>
-    <button class="nav" data-page="admin">⚙ Quản trị</button>
-  </aside>
+    <button class="google-btn" id="googleLogin">
+      <span>G</span> Continue with Google
+    </button>
 
-  <main>
-
-    <section id="dashboard" class="page active">
-      <div class="heading">
-        <h1>Tổng quan</h1>
-        <p>Chào mừng đến với NEXUS WALLET.</p>
-      </div>
-
-      <div class="hero">
-        <div class="balance-label">SỐ DƯ VÍ</div>
-        <div class="balance"><span id="balance">--</span> <span>NX POINTS</span></div>
-        <p class="small muted" id="walletStatus">Đang tải dữ liệu...</p>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">Giao dịch</div>
-          <div class="stat-value" id="transactionCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Tổng điểm lịch sử</div>
-          <div class="stat-value" id="earnedCount">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Quyền truy cập</div>
-          <div class="stat-value" style="color:var(--green)">Admin</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3 class="section-title">Hoạt động gần đây</h3>
-        <div id="recentActivity" class="muted small">Chưa có hoạt động.</div>
-      </div>
-    </section>
-
-    <section id="tasks" class="page">
-      <div class="heading">
-        <h1>Nhiệm vụ</h1>
-        <p>Khu vực nhiệm vụ NEXUS.</p>
-      </div>
-
-      <div class="task-grid">
-        <div class="task">
-          <div class="task-icon">👋</div>
-          <h3>Chào mừng NEXUS</h3>
-          <p>Khám phá giao diện và tính năng cơ bản.</p>
-          <div class="reward">+100 điểm</div>
-          <button class="btn btn-secondary" disabled>Chưa kích hoạt</button>
-        </div>
-        <div class="task">
-          <div class="task-icon">🧭</div>
-          <h3>Khám phá hệ thống</h3>
-          <p>Trải nghiệm các khu vực trong dashboard.</p>
-          <div class="reward">+150 điểm</div>
-          <button class="btn btn-secondary" disabled>Chưa kích hoạt</button>
-        </div>
-        <div class="task">
-          <div class="task-icon">📚</div>
-          <h3>Tìm hiểu bảo mật</h3>
-          <p>Tìm hiểu cách bảo vệ tài khoản.</p>
-          <div class="reward">+200 điểm</div>
-          <button class="btn btn-secondary" disabled>Chưa kích hoạt</button>
-        </div>
-        <div class="task">
-          <div class="task-icon">🌟</div>
-          <h3>Trải nghiệm NEXUS</h3>
-          <p>Khám phá các tính năng nền tảng.</p>
-          <div class="reward">+250 điểm</div>
-          <button class="btn btn-secondary" disabled>Chưa kích hoạt</button>
-        </div>
-      </div>
-
-      <div class="note">Nhiệm vụ đang ở chế độ xem trước, chưa cộng điểm vào ví thật.</div>
-    </section>
-
-    <section id="history" class="page">
-      <div class="heading">
-        <h1>Lịch sử giao dịch</h1>
-        <p>Dữ liệu lấy từ Appwrite.</p>
-      </div>
-      <div class="panel table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Hoạt động</th>
-              <th>Thời gian</th>
-              <th>Số điểm</th>
-              <th>Trạng thái</th>
-            </tr>
-          </thead>
-          <tbody id="historyBody">
-            <tr><td colspan="4" class="muted">Chưa có dữ liệu.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="admin" class="page">
-      <div class="heading">
-        <h1>Quản trị</h1>
-        <p>Thông tin tài khoản đã xác minh.</p>
-      </div>
-      <div class="panel">
-        <h2 style="margin-bottom:12px">🔒 Admin đã xác minh</h2>
-        <p id="adminEmail" class="muted small"></p>
-        <p class="muted small" style="margin-top:8px">
-          Repository: Wallet_login_user
-        </p>
-      </div>
-    </section>
-
-  </main>
-</div>
-<div class="footer">NEXUS WALLET · ADMIN PLATFORM</div>
+    <p class="notice" style="margin-top:20px">
+      Sign in using your Google account connected to Appwrite.
+      No Google password is requested or stored by this website.
+    </p>
+    <p class="error" id="loginError"></p>
+  </div>
 </section>
 
+<main id="appArea">
+  <section class="hero">
+    <h1>Your wallet, simplified.</h1>
+    <p>Welcome, <strong id="userName">User</strong></p>
+    <p class="small" id="userEmail"></p>
+  </section>
+
+  <nav class="nav">
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="tasks">Tasks</button>
+    <button data-page="history">History</button>
+    <button data-page="admin">Admin</button>
+  </nav>
+
+  <section id="dashboard" class="page active">
+    <div class="grid">
+      <div class="card">
+        <div class="label">TOTAL BALANCE</div>
+        <div class="balance" id="balance">$0.00</div>
+        <p class="muted small">Appwrite wallet balance</p>
+      </div>
+      <div class="card">
+        <div class="label">ACCOUNT STATUS</div>
+        <div class="big-number" id="walletStatus">Loading</div>
+        <p class="muted small">Current wallet status</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h3>Account overview</h3>
+        <span class="pill">Connected</span>
+      </div>
+      <div class="item"><span class="muted">User ID</span><span id="userId">—</span></div>
+      <div class="item"><span class="muted">Repository</span><span>Wallet_login_user</span></div>
+      <div class="item"><span class="muted">Access</span><span id="accessType">User</span></div>
+      <button class="primary" id="refreshButton">Refresh wallet</button>
+    </div>
+  </section>
+
+  <section id="tasks" class="page">
+    <div class="card">
+      <h3>Tasks</h3>
+      <p class="muted">Task rewards are not enabled yet.</p>
+      <p class="notice">No reward will be added until a verified task and reward workflow is configured on the server.</p>
+    </div>
+  </section>
+
+  <section id="history" class="page">
+    <div class="card">
+      <h3>Transaction history</h3>
+      <div id="historyList" class="muted">No history loaded.</div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="card">
+      <h3>Admin verification</h3>
+      <label class="field-label">Admin User ID</label>
+      <input id="adminUserId" placeholder="Enter Admin User ID">
+      <label class="field-label">Repository Wallet</label>
+      <input value="Wallet_login_user" readonly>
+      <div id="turnstile"></div>
+      <button class="primary" id="verifyAdmin">Verify & load wallet</button>
+      <p class="error" id="adminError"></p>
+      <p class="success" id="adminSuccess"></p>
+    </div>
+  </section>
+
+  <div class="card row">
+    <span class="muted small">NEXUS WALLET</span>
+    <button class="secondary" id="logoutButton">Sign out</button>
+  </div>
+</main>
+</div>
+
 <script>
-const CONFIG = {
-  endpoint: "https://nyc.cloud.appwrite.io/v1",
-  projectId: "6b1639660025223a9ee3",
-  functionUrl: "https://starter-function-qb1a.nyc.appwrite.run",
-  repositoryName: "Wallet_login_user"
-};
+(() => {
+  const CONFIG = {
+    endpoint: 'https://nyc.cloud.appwrite.io/v1',
+    projectId: '6b1639660025223a9ee3',
+    functionUrl: 'https://starter-function-qb1a.nyc.appwrite.run',
+    turnstileSiteKey: 'YOUR_TURNSTILE_SITE_KEY'
+  };
 
-const client = new Appwrite.Client()
-  .setEndpoint(CONFIG.endpoint)
-  .setProject(CONFIG.projectId);
+  const { Client, Account, OAuthProvider } = Appwrite;
+  const client = new Client()
+    .setEndpoint(CONFIG.endpoint)
+    .setProject(CONFIG.projectId);
 
-const account = new Appwrite.Account(client);
+  const account = new Account(client);
 
-const $ = id => document.getElementById(id);
+  let currentUser = null;
+  let captchaToken = '';
+  let captchaWidget = null;
+  let walletData = null;
 
-let currentUser = null;
-let captchaToken = "";
-let wallet = null;
-let history = [];
+  const $ = id => document.getElementById(id);
 
-function message(text, type = "error") {
-  $("message").textContent = text;
-  $("message").className = "message " + type;
-}
-
-function captchaSuccess(token) {
-  captchaToken = token;
-}
-
-function captchaExpired() {
-  captchaToken = "";
-  message("CAPTCHA hết hạn. Hãy xác minh lại.");
-}
-window.captchaSuccess = captchaSuccess;
-window.captchaExpired = captchaExpired;
-
-// Google OAuth
-$("googleButton").addEventListener("click", async () => {
-  try {
-    const redirect = location.origin + location.pathname;
-    await account.createOAuth2Session(
-      Appwrite.OAuthProvider.Google,
-      redirect,
-      redirect
-    );
-  } catch (error) {
-    message("Không thể đăng nhập Google: " + error.message);
+  function showError(id, message) {
+    $(id).textContent = message || '';
   }
-});
 
-// Detect existing Appwrite session
-async function loadSession() {
-  try {
-    currentUser = await account.get();
-    $("email").value = currentUser.email || "";
-    message("Đã đăng nhập Google. Hãy hoàn thành xác minh.", "success");
-  } catch (_) {
-    currentUser = null;
+  function money(cents) {
+    const value = Number(cents || 0) / 100;
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    }).format(value);
   }
-}
 
-// Verify admin through backend
-$("verifyForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = $("verifyButton");
-  button.disabled = true;
-  button.textContent = "ĐANG XÁC MINH...";
-
-  try {
-    currentUser = await account.get();
-
-    const email = $("email").value.trim();
-    const adminUserId = $("adminId").value.trim();
-    const repoName = $("repoName").value;
-
-    if (email.toLowerCase() !== (currentUser.email || "").toLowerCase()) {
-      throw new Error("Email không khớp tài khoản Google.");
+  async function getJWT() {
+    const result = await account.createJWT();
+    if (!result || !result.jwt) {
+      throw new Error('Could not create Appwrite user JWT.');
     }
+    return result.jwt;
+  }
 
-    if (repoName !== CONFIG.repositoryName) {
-      throw new Error("Repository Wallet không chính xác.");
-    }
+  async function callFunction(path, body) {
+    const jwt = await getJWT();
 
-    if (!captchaToken) {
-      throw new Error("Vui lòng hoàn thành CAPTCHA.");
-    }
-
-    const jwt = await account.createJWT();
-
-    const response = await fetch(CONFIG.functionUrl, {
-      method: "POST",
+    const response = await fetch(CONFIG.functionUrl + path, {
+      method: 'POST',
       headers: {
-        "Content-Type": "application/json",
-        "X-Appwrite-User-JWT": jwt.jwt
+        'Content-Type': 'application/json',
+        'X-Appwrite-User-JWT': jwt
       },
-      body: JSON.stringify({
-        action: "wallet",
-        email,
-        adminUserId,
-        repositoryWalletName: repoName,
-        captchaToken
-      })
+      body: JSON.stringify(body)
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.message || "Xác minh thất bại.");
+      throw new Error(result.message || `Request failed (${response.status})`);
     }
 
-    wallet = result.wallet;
-    history = Array.isArray(result.history) ? result.history : [];
-
-    openApp();
-
-  } catch (error) {
-    message(error.message || "Không thể xác minh.");
-  } finally {
-    captchaToken = "";
-    if (window.turnstile) window.turnstile.reset();
-    button.disabled = false;
-    button.textContent = "XÁC MINH TÀI KHOẢN";
-  }
-});
-
-function openApp() {
-  $("authScreen").classList.add("hidden");
-  $("appScreen").classList.remove("hidden");
-
-  const name = currentUser.name || currentUser.email || "Admin";
-  $("userName").textContent = name;
-  $("avatar").textContent = name.charAt(0).toUpperCase();
-  $("adminEmail").textContent = currentUser.email;
-
-  renderWallet();
-  renderHistory();
-}
-
-function renderWallet() {
-  const cents = Number(wallet?.balanceCents || 0);
-
-  $("balance").textContent = (cents / 100).toLocaleString("vi-VN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
-
-  $("walletStatus").textContent =
-    "Trạng thái ví: " + (wallet?.status || "Không xác định");
-
-  $("transactionCount").textContent = history.length;
-
-  const total = history.reduce((sum, item) => {
-    return sum + Number(item.amountCents || 0);
-  }, 0);
-
-  $("earnedCount").textContent =
-    (total / 100).toLocaleString("vi-VN");
-
-  $("recentActivity").textContent = history.length
-    ? (history[0].description || history[0].type || "Giao dịch")
-    : "Chưa có hoạt động.";
-}
-
-function renderHistory() {
-  const body = $("historyBody");
-  body.replaceChildren();
-
-  if (!history.length) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.colSpan = 4;
-    cell.textContent = "Chưa có dữ liệu.";
-    cell.className = "muted";
-    row.appendChild(cell);
-    body.appendChild(row);
-    return;
+    return result;
   }
 
-  history.forEach(item => {
-    const row = document.createElement("tr");
+  function renderHistory(rows) {
+    const container = $('historyList');
+    container.innerHTML = '';
 
-    const title = document.createElement("td");
-    title.textContent = item.description || item.type || "Giao dịch";
+    if (!rows || !rows.length) {
+      container.textContent = 'No transactions yet.';
+      return;
+    }
 
-    const date = document.createElement("td");
-    const parsed = new Date(item.createdAt);
-    date.textContent = isNaN(parsed.getTime())
-      ? "--"
-      : parsed.toLocaleString("vi-VN");
+    rows.forEach(row => {
+      const item = document.createElement('div');
+      item.className = 'item';
 
-    const amount = document.createElement("td");
-    amount.textContent = (Number(item.amountCents || 0) / 100).toFixed(2);
+      const left = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = row.description || row.type || 'Transaction';
 
-    const status = document.createElement("td");
-    status.className = "status";
-    status.textContent = item.status || "--";
+      const date = document.createElement('div');
+      date.className = 'muted small';
+      date.textContent = row.$createdAt
+        ? new Date(row.$createdAt).toLocaleString()
+        : '';
 
-    row.append(title, date, amount, status);
-    body.appendChild(row);
-  });
-}
+      left.append(title, date);
 
-// Navigation
-document.querySelectorAll(".nav").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav").forEach(x => x.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+      const amount = document.createElement('strong');
+      amount.textContent = money(row.amountCents);
 
-    button.classList.add("active");
-    $(button.dataset.page).classList.add("active");
-  });
-});
-
-// Logout
-$("logoutButton").addEventListener("click", async () => {
-  try {
-    await account.deleteSession("current");
-  } catch (error) {
-    console.error(error);
+      item.append(left, amount);
+      container.append(item);
+    });
   }
 
-  currentUser = null;
-  wallet = null;
-  history = [];
+  function renderWallet(data) {
+    walletData = data;
+    $('balance').textContent = money(data.wallet?.balanceCents);
+    $('walletStatus').textContent = data.wallet?.status || 'New';
+    $('userName').textContent = data.user?.name || 'User';
+    $('userEmail').textContent = data.user?.email || '';
+    $('userId').textContent = data.user?.id || '';
+    $('accessType').textContent = data.isAdmin ? 'Administrator' : 'User';
+    renderHistory(data.history || []);
+    $('connectionStatus').textContent = '● Connected';
+    $('connectionStatus').style.color = '#8ee5b3';
+  }
 
-  $("appScreen").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  $("verifyForm").reset();
-  message("Đã đăng xuất.", "success");
-});
+  async function loadWallet() {
+    if (!currentUser) throw new Error('Please sign in first.');
 
-loadSession();
+    if (!captchaToken) {
+      throw new Error('Please complete the CAPTCHA first.');
+    }
+
+    const result = await callFunction('/wallet', {
+      email: currentUser.email,
+      adminUserId: $('adminUserId').value.trim(),
+      repositoryWalletName: 'Wallet_login_user',
+      captchaToken
+    });
+
+    renderWallet(result);
+    return result;
+  }
+
+  function showApp() {
+    $('loginArea').style.display = 'none';
+    $('appArea').style.display = 'block';
+  }
+
+  function showLogin() {
+    $('loginArea').style.display = 'block';
+    $('appArea').style.display = 'none';
+  }
+
+  async function checkSession() {
+    try {
+      currentUser = await account.get();
+      showApp();
+      $('userName').textContent = currentUser.name || 'User';
+      $('userEmail').textContent = currentUser.email || '';
+      $('userId').textContent = currentUser.$id;
+      setupCaptcha();
+    } catch {
+      currentUser = null;
+      showLogin();
+    }
+  }
+
+  function setupCaptcha() {
+    const timer = setInterval(() => {
+      if (window.turnstile && !captchaWidget) {
+        clearInterval(timer);
+
+        if (CONFIG.turnstileSiteKey === 'YOUR_TURNSTILE_SITE_KEY') {
+          showError('adminError', 'Configure your Cloudflare Turnstile site key in index.html.');
+          return;
+        }
+
+        captchaWidget = window.turnstile.render('#turnstile', {
+          sitekey: CONFIG.turnstileSiteKey,
+          callback: token => {
+            captchaToken = token;
+            showError('adminError', '');
+          },
+          'expired-callback': () => {
+            captchaToken = '';
+          },
+          'error-callback': () => {
+            captchaToken = '';
+            showError('adminError', 'CAPTCHA could not load. Please retry.');
+          }
+        });
+      }
+    }, 300);
+  }
+
+  $('googleLogin').addEventListener('click', async () => {
+    showError('loginError', '');
+
+    try {
+      await account.createOAuth2Session(
+        OAuthProvider.Google,
+        window.location.origin,
+        window.location.origin + '/?login=failed'
+      );
+    } catch (err) {
+      showError('loginError', err.message);
+    }
+  });
+
+  document.querySelectorAll('.nav button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+      button.classList.add('active');
+      $(button.dataset.page).classList.add('active');
+    });
+  });
+
+  $('verifyAdmin').addEventListener('click', async () => {
+    showError('adminError', '');
+    showError('adminSuccess', '');
+
+    try {
+      $('verifyAdmin').disabled = true;
+      $('verifyAdmin').textContent = 'Verifying...';
+
+      const data = await loadWallet();
+      showError('adminSuccess', 'Admin verified. Wallet data loaded.');
+      document.querySelector('[data-page="dashboard"]').click();
+    } catch (err) {
+      showError('adminError', err.message);
+    } finally {
+      $('verifyAdmin').disabled = false;
+      $('verifyAdmin').textContent = 'Verify & load wallet';
+    }
+  });
+
+  $('refreshButton').addEventListener('click', async () => {
+    try {
+      await loadWallet();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  $('logoutButton').addEventListener('click', async () => {
+    try {
+      await account.deleteSession('current');
+    } catch (err) {
+      console.error(err);
+    }
+
+    currentUser = null;
+    captchaToken = '';
+    captchaWidget = null;
+    showLogin();
+  });
+
+  checkSession();
+})();
 </script>
-
 </body>
 </html>
