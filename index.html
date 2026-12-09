@@ -21,51 +21,90 @@
 }
 *{box-sizing:border-box}
 body {
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:Inter,Arial,sans-serif;
 }
 button,input{font:inherit}
 button{cursor:pointer}
 .app{max-width:1150px;margin:auto;padding:22px}
 .topbar {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:38px;
 }
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:19px;
+}
 .logo {
-  width:42px;height:42px;border-radius:13px;
-  background:var(--purple);display:grid;place-items:center;font-size:22px;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:var(--purple);
+  display:grid;
+  place-items:center;
+  font-size:22px;
 }
-.status{color:#9baac2;font-size:12px}
+.status{color:var(--muted);font-size:12px}
 .hero{margin-bottom:25px}
 .hero h1{font-size:clamp(27px,5vw,39px);margin:0 0 9px}
 .hero p,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
 .card {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:19px;padding:22px;margin-bottom:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:22px;
+  margin-bottom:16px;
 }
 .card h3{margin:0 0 17px;font-size:15px}
-.label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.label {
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
 .balance{font-size:34px;font-weight:800;margin-top:12px}
 .big-number{font-size:27px;font-weight:750;margin-top:12px}
 .nav{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
 .nav button,.secondary {
-  background:var(--panel2);color:var(--muted);
-  border:1px solid var(--border);border-radius:12px;
+  background:var(--panel2);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:12px;
   padding:12px 16px;
 }
 .nav button.active,.primary {
-  background:var(--purple);color:white;border-color:var(--purple);
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
 }
 .primary {
-  border:0;border-radius:12px;padding:13px 18px;font-weight:700;
+  border:0;
+  border-radius:12px;
+  padding:13px 18px;
+  font-weight:700;
 }
 button:disabled{opacity:.55;cursor:not-allowed}
 input {
-  width:100%;padding:14px;margin:8px 0 16px;
-  color:white;background:#111e32;border:1px solid var(--border);
-  border-radius:11px;outline:none;
+  width:100%;
+  padding:14px;
+  margin:8px 0 16px;
+  color:white;
+  background:#111e32;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
 }
 input:focus{border-color:var(--purple)}
 .field-label{font-size:13px;color:var(--muted)}
@@ -74,39 +113,70 @@ input:focus{border-color:var(--purple)}
 .login-wrap{max-width:500px;margin:55px auto}
 .login-wrap .card{padding:28px}
 .google-btn {
-  width:100%;padding:14px;background:white;color:#222;
-  border:0;border-radius:12px;font-weight:700;
+  width:100%;
+  padding:14px;
+  background:white;
+  color:#222;
+  border:0;
+  border-radius:12px;
+  font-weight:700;
 }
 .google-btn span{margin-right:9px}
-.notice{font-size:12px;color:var(--muted);line-height:1.6}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notice {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
 .item {
-  padding:14px 0;border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
 }
 .item:last-child{border:0}
 .pill {
-  padding:5px 9px;border-radius:20px;background:#243e39;
-  color:#8ee5b3;font-size:11px;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#243e39;
+  color:#8ee5b3;
+  font-size:11px;
 }
-.error{color:#ff9696;font-size:13px;white-space:pre-wrap}
+.error {
+  color:#ff9696;
+  font-size:13px;
+  white-space:pre-wrap;
+}
 .success{color:#8ee5b3;font-size:13px}
 .small{font-size:12px}
 #appArea{display:none}
 #turnstile{margin:15px 0;min-height:65px}
 .divider {
-  display:flex;align-items:center;gap:12px;
-  color:var(--muted);font-size:12px;margin:20px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:12px;
+  margin:20px 0;
 }
 .divider:before,.divider:after {
-  content:"";height:1px;background:var(--border);flex:1;
+  content:"";
+  height:1px;
+  background:var(--border);
+  flex:1;
 }
-@media(max-width:650px){
- .app{padding:15px}
- .grid{grid-template-columns:1fr}
- .topbar{margin-bottom:27px}
- .balance{font-size:30px}
- .nav button{flex:1;padding:11px 8px;font-size:12px}
+@media(max-width:650px) {
+  .app{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .topbar{margin-bottom:27px}
+  .balance{font-size:30px}
+  .nav button{flex:1;padding:11px 8px;font-size:12px}
 }
 </style>
 </head>
@@ -130,12 +200,26 @@ input:focus{border-color:var(--purple)}
     <h1>Welcome back.</h1>
     <p class="muted">Your wallet, simplified.</p>
 
-    <label class="field-label" for="userIdInput">User ID</label>
+    <label class="field-label" for="emailInput">
+      Email address
+    </label>
+    <input
+      id="emailInput"
+      type="email"
+      placeholder="Enter your email address"
+      autocomplete="email"
+      required
+    >
+
+    <label class="field-label" for="userIdInput">
+      User ID
+    </label>
     <input
       id="userIdInput"
       type="text"
       placeholder="Enter your User ID"
       autocomplete="off"
+      required
     >
 
     <div class="divider">SECURITY VERIFICATION</div>
@@ -152,10 +236,8 @@ input:focus{border-color:var(--purple)}
 
     <p class="notice" style="margin-top:20px">
       Sign in using your Google account connected to Appwrite.
-      No Google password is requested or stored by this website.
+      Your Google password is never requested or stored by this website.
     </p>
-
-    <p class="muted small" id="loginAccount"></p>
 
     <button
       class="primary"
@@ -382,12 +464,7 @@ input:focus{border-color:var(--purple)}
   }
 
   function setupCaptcha() {
-    if (captchaWidget || !window.turnstile) return;
-
-    if (CONFIG.turnstileSiteKey === 'YOUR_TURNSTILE_SITE_KEY') {
-      showError('Configure your Turnstile Site Key in index.html.');
-      return;
-    }
+    if (captchaWidget !== null || !window.turnstile) return;
 
     captchaWidget = window.turnstile.render('#turnstile', {
       sitekey: CONFIG.turnstileSiteKey,
@@ -428,17 +505,11 @@ input:focus{border-color:var(--purple)}
     try {
       currentUser = await account.get();
 
-      $('loginAccount').textContent =
-        'Google account: ' + currentUser.email;
-
       $('connectionStatus').textContent = '● Google connected';
       $('connectionStatus').style.color = '#8ee5b3';
 
     } catch {
       currentUser = null;
-
-      $('loginAccount').textContent =
-        'Google account: Not signed in';
 
       $('connectionStatus').textContent = '● Not connected';
       $('connectionStatus').style.color = '#9baac2';
@@ -450,6 +521,21 @@ input:focus{border-color:var(--purple)}
 
   $('googleLogin').addEventListener('click', async () => {
     showError('');
+    $('loginSuccess').textContent = '';
+
+    const email = $('emailInput').value.trim();
+
+    if (!email) {
+      showError('Please enter your email address first.');
+      $('emailInput').focus();
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('Please enter a valid email address.');
+      $('emailInput').focus();
+      return;
+    }
 
     try {
       await account.createOAuth2Session(
@@ -472,6 +558,22 @@ input:focus{border-color:var(--purple)}
 
       if (!currentUser) {
         throw new Error('Please sign in with Google first.');
+      }
+
+      const email = $('emailInput').value.trim().toLowerCase();
+
+      if (!email) {
+        throw new Error('Please enter your email address.');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new Error('Please enter a valid email address.');
+      }
+
+      if (email !== currentUser.email.toLowerCase()) {
+        throw new Error(
+          'The entered email does not match your signed-in Google account.'
+        );
       }
 
       const userId = $('userIdInput').value.trim();
@@ -534,9 +636,11 @@ input:focus{border-color:var(--purple)}
       window.turnstile.reset(captchaWidget);
     }
 
+    $('emailInput').value = '';
     $('userIdInput').value = '';
-    $('loginAccount').textContent = 'Google account: Not signed in';
+
     $('connectionStatus').textContent = '● Not connected';
+    $('connectionStatus').style.color = '#9baac2';
 
     showLogin();
   });
